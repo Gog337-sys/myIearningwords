@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Duolingo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Навигация -->
+    <nav>
+        <button onclick="showScreen('home')">🏠</button>
+        <button onclick="showScreen('learn')">📚</button>
+        <button onclick="showScreen('add')">➕</button>
+        <button onclick="showScreen('stats')">📊</button>
+    </nav>
+
+    <!-- Главный экран -->
+    <div class="screen active" id="home">
+        <h2>🦉 Mini Duolingo</h2>
+        <p>Добро пожаловать! Выбери, что хочешь сделать:</p>
+        <ul>
+            <li>📚 Проходить уровни</li>
+            <li>➕ Добавлять свои слова</li>
+            <li>📊 Смотреть статистику</li>
+        </ul>
+    </div>
+
+    <!-- Экран обучения -->
+    <div class="screen" id="learn">
+        <header>
+            <h3>📚 Уровень</h3>
+            <div id="progress">0 / 0</div>
+        </header>
+
+        <div class="card">
+            <p class="question">Как переводится слово:</p>
+            <h2 id="word">—</h2>
+            <div class="answers" id="answers"></div>
+        </div>
+
+        <div id="result"></div>
+        <button id="nextBtn">Дальше</button>
+    </div>
+
+    <!-- Экран добавления слов -->
+    <div class="screen" id="add">
+        <h3>➕ Добавить слово</h3>
+        <input type="text" id="newEn" placeholder="English">
+        <input type="text" id="newRu" placeholder="Русский">
+        <button id="addWordBtn">Добавить</button>
+        <p id="addStatus"></p>
+    </div>
+
+    <!-- Экран статистики -->
+    <div class="screen" id="stats">
+        <h3>📊 Статистика</h3>
+        <p>Правильных: <span id="correctCount">0</span></p>
+        <p>Неправильных: <span id="wrongCount">0</span></p>
+        <p>Точность: <span id="accuracy">0%</span></p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
